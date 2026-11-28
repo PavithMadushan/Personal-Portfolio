@@ -25,7 +25,7 @@ const techIcons: Record<string, { slug?: string; color: string }> = {
   Bitbucket: { slug: "bitbucket", color: "#eaf1ff" },
   Git: { slug: "git", color: "#fff0e9" },
   MSSQL: { slug: "microsoftsqlserver", color: "#ffeded" },
-  Azure: { slug: "microsoftazure", color: "#e8f3ff" },
+  Azure: { slug: "Acura", color: "#e8f3ff" },
   OpenAI: { slug: "Chromatic", color: "#e8f6f1" },
   PL_SQL: { slug: "oracle", color: "#fff0f0" },
   Expressjs: { slug: "express", color: "#eeeeee" },
