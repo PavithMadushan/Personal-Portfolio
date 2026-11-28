@@ -101,6 +101,89 @@ export interface Project {
       "jQuery",
       "Git",
     ],
+
+keyInsights: [
+  {
+    title: "Dynamic food safety compliance engine",
+    description:
+      "Designed a configurable compliance workflow that allows administrators to create reusable inspection templates with custom fields, validation schedules, and site-specific allocations. Kitchen staff can complete and digitally sign records, while managers can review submissions and backfill missed records.",
+    details: [
+      "Configurable daily, weekly, fortnightly, and monthly checklists",
+      "Custom measurements, Yes/No checks, text fields, and digital signatures",
+      "Site-specific template allocations and submission tracking",
+      "Historical record backfilling and manager insights",
+    ],
+  },
+  {
+    title: "Resident dietary and meal management",
+    description:
+      "Developed resident management functionality to maintain individual dietary requirements, meal preferences, and portion specifications. Daily meal selections are associated with residents and tray numbers, supporting accurate kitchen preparation and meal distribution.",
+    details: [
+      "Resident profiles with ward and unit assignments",
+      "Dietary texture classifications such as Soft, Puree, and Minced Moist",
+      "Portion and special-needs tracking",
+      "Daily resident menus and printable meal sheets",
+    ],
+  },
+  {
+    title: "Seasonal menu planning and PDF publishing",
+    description:
+      "Implemented a structured menu management system supporting seasonal rotations, facility terms, categories, and site-specific menu allocations. Integrated PDF generation to publish menus in multiple predefined layouts.",
+    details: [
+      "Season and term management with configurable date ranges",
+      "Week, day, and category-based menu organization",
+      "Site-specific menu allocations",
+      "Multiple PDF export layouts using Rotativa",
+    ],
+  },
+  {
+    title: "Recipe costing and production scaling",
+    description:
+      "Developed recipe costing functionality that combines ingredient quantities, supplier pricing, production scaling, and labour expenses to calculate recipe costs and pricing. Supports site-level costing calculations for operational and financial planning.",
+    details: [
+      "Ingredient management with supplier codes and unit prices",
+      "Production and scaled recipe quantities",
+      "Labour hours and hourly-rate calculations",
+      "Food cost, labour cost, markup, price, and GST calculations",
+    ],
+  },
+  {
+    title: "Multi-site administration and role-based access",
+    description:
+      "Implemented centralized administration for managing multiple residential care facilities, user allocations, roles, and operational reporting. Integrated ASP.NET Core Identity to support secure authentication and role-based authorization across the platform.",
+    details: [
+      "User-to-site allocations and site-specific access",
+      "Role-based authorization using ASP.NET Core Identity",
+      "Email/password authentication with two-factor authentication",
+      "EasyCode PIN-based login for kitchen staff on shared devices",
+      "Compliance and operational reporting",
+    ],
+  },
+  {
+    title: "Microsoft SharePoint and Graph API integration",
+    description:
+      "Integrated Microsoft identity authentication and Microsoft Graph API to connect the application with SharePoint. Implemented centralized document management functionality, allowing authorized users to browse site folders, preview documents, create folders, and manage recipe and general documents.",
+    details: [
+      "Azure AD authentication using MSAL",
+      "OAuth token acquisition for Microsoft Graph API",
+      "SharePoint folder browsing and document previews",
+      "Document upload, deletion, and folder management",
+    ],
+  },
+  {
+    title: "Real-time notifications and automated background jobs",
+    description:
+      "Built an automated notification workflow combining SignalR and Hangfire. Scheduled jobs identify overdue compliance checklists, send email reminders, and push real-time notifications to site managers. Escalation logic ensures unresolved overdue items receive additional management attention.",
+    details: [
+      "SignalR notifications without page reloads",
+      "Daily, weekly, and monthly overdue checklist checks",
+      "Automated HTML email reminders with escalation to General Managers",
+      "Persistent notifications and live unread badge counts",
+      "Scheduled cleanup of notifications older than seven days",
+    ],
+  },
+],
+
   },
   {
     id: 5,
