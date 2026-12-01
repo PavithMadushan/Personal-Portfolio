@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -27,15 +26,15 @@ const techIcons: Record<string, { slug?: string; color: string }> = {
   MSSQL: { slug: "microsoftsqlserver", color: "#ffeded" },
   Azure: { slug: "Acura", color: "#e8f3ff" },
   OpenAI: { slug: "Chromatic", color: "#e8f6f1" },
-  PL_SQL: { slug: "oracle", color: "#fff0f0" },
+  "PL/SQL": { slug: "oracle", color: "#fff0f0" },
   Expressjs: { slug: "express", color: "#eeeeee" },
   MongoDB: { slug: "mongodb", color: "#edf7eb" },
   Redux: { slug: "redux", color: "#f2eaff" },
   Figma: { slug: "figma", color: "#fff0ed" },
   AWS: { slug: "amazonaws", color: "#fff5df" },
   Jira: { slug: "jira", color: "#eaf1ff" },
-  "MS Teams": { slug: "microsoftteams", color: "#eeeaff" },
-    // Education and academic subjects
+  "MS Teams": { slug: "McDonald's", color: "#eeeaff" },
+  // Education and academic subjects
   "Software Engineering": { color: "#e8f1ff" },
   "Data Structures & Algorithms": { color: "#f0eaff" },
   "Web Technologies": { color: "#e8f8ff" },
@@ -53,13 +52,16 @@ const techIcons: Record<string, { slug?: string; color: string }> = {
   Java: { slug: "java", color: "#fff0ed" },
   "C#": { slug: "csharp", color: "#f0eaff" },
   OOP: { color: "#e8f1ff" },
-  SQL: { color: "#ffeded" },
+  SQL: { slug: "MySQL", color: "#ffeded" },
   SDLC: { color: "#edf7eb" },
   Chemistry: { color: "#e8f6f1" },
   "Combined Maths": { color: "#f2eaff" },
   Physics: { color: "#e8f3ff" },
+  "Prompt Engineering": { slug: "Lemon Squeezy", color: "#f0eaff" },
+  LLM: { slug: "GitHub Copilot", color: "#e8f1ff" },
+  "REST API": { slug: "FastAPI", color: "#fff0e9" },
 
-    // Additional service technologies
+  // Additional service technologies
   "Next.js": { slug: "nextdotjs", color: "#eeeeee" },
   "React.js": { slug: "react", color: "#e8f8ff" },
   "React Native": { slug: "react", color: "#e8f8ff" },
@@ -72,17 +74,17 @@ const techIcons: Record<string, { slug?: string; color: string }> = {
   Kubernetes: { slug: "kubernetes", color: "#eaf1ff" },
 
   // Concepts and practices without dedicated technology logos
-  MVC: { color: "#f0eaff" },
-  "Web API": { color: "#e8f1ff" },
-  SOLID: { color: "#edf7eb" },
-  Microservices: { color: "#e8f6f1" },
-  "Clean Architecture": { color: "#f2eaff" },
-  CQRS: { color: "#fff5df" },
-  "Stored Procedures": { color: "#e8f1ff" },
-  Indexing: { color: "#edf7eb" },
-  "Query Optimization": { color: "#e8f6f1" },
-  Normalization: { color: "#f0eaff" },
-  "CI/CD": { color: "#fff5df" },
+  MVC: { slug: "DVC", color: "#f0eaff" },
+  "Web API": { slug: "Western Union", color: "#e8f1ff" },
+  SOLID: { slug: "Metro", color: "#edf7eb" },
+  Microservices: { slug: "Miraheze", color: "#e8f6f1" },
+  "Clean Architecture": { slug: "Apache Arrow", color: "#f2eaff" },
+  CQRS: { slug: "MediaPipe", color: "#fff5df" },
+  "Stored Procedures": { slug: "Deutsche Bahn", color: "#e8f1ff" },
+  Indexing: { slug: "diagrams.net", color: "#edf7eb" },
+  "Query Optimization": { slug: "SQLite", color: "#e8f6f1" },
+  Normalization: { slug: "Fonoma", color: "#f0eaff" },
+  "CI/CD": { slug: "Pronouns.page", color: "#fff5df" },
 };
 
 export function TechStackBadge({ name }: TechStackBadgeProps) {
@@ -91,9 +93,10 @@ export function TechStackBadge({ name }: TechStackBadgeProps) {
 
   return (
     <span
-      className="inline-flex items-center gap-2 rounded-full border border-border/60 px-3 py-1.5 text-xs font-medium text-foreground shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
+      className="inline-flex items-center gap-2 rounded-full border border-border/60 px-3 py-1.5 text-xs font-medium text-black shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
       style={{
-        backgroundColor: icon?.color || "var(--muted)",
+        backgroundColor: icon?.color || "#eeeeee",
+        color: "#000000",
       }}
     >
       {icon?.slug && logoAvailable ? (
