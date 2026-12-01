@@ -52,7 +52,7 @@ export function Hero() {
     >
       {/* LEFT SIDE: Text Content */}
       <motion.div
-        className="flex flex-1 flex-col items-center text-center md:items-start md:text-left"
+        className="flex flex-1 flex-col items-center text-center md:items-start md:text-left lg:translate-x-8"
         initial="hidden"
         animate="visible"
         variants={staggerContainer}
@@ -73,7 +73,7 @@ export function Hero() {
 
         <motion.h2
           variants={fadeInUp}
-          className="mt-2 text-3xl font-extrabold text-foreground sm:text-5xl md:text-7xl"
+          className="mt-2 text-3xl font-extrabold text-primary sm:text-5xl md:text-7xl"
         >
           Software
         </motion.h2>
@@ -95,24 +95,14 @@ export function Hero() {
         </motion.p>
 
         <motion.div variants={fadeInUp} className="mt-8 flex gap-4">
-          <Button
-  asChild
-  size="lg"
-  className="bg-primary hover:bg-orange-600"
->
-  <a href="mailto:pavithmadushan@gmail.com?subject=Hiring%20Inquiry">
-    Hire Me
-  </a>
-</Button>
-          <Button
-  asChild
-  size="lg"
-  variant="outline"
->
-  <a href="#contact">
-    Contact
-  </a>
-</Button>
+          <Button asChild size="lg" className="bg-primary hover:bg-orange-600">
+            <a href="mailto:pavithmadushan@gmail.com?subject=Hiring%20Inquiry">
+              Hire Me
+            </a>
+          </Button>
+          <Button asChild size="lg" variant="outline">
+            <a href="#contact">Contact</a>
+          </Button>
         </motion.div>
       </motion.div>
 
