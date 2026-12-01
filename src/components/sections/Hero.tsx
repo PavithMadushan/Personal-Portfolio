@@ -11,6 +11,33 @@ const fadeInUp = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
 };
 
+const socialContainerVariants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.12,
+      delayChildren: 0.5,
+    },
+  },
+};
+
+const socialIconVariants = {
+  hidden: {
+    opacity: 0,
+    y: 20,
+    scale: 0.8,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: {
+      duration: 0.5,
+      ease: "easeOut" as const,
+    },
+  },
+};
+
 const staggerContainer = {
   visible: { transition: { staggerChildren: 0.1 } },
 };
@@ -65,10 +92,39 @@ export function Hero() {
         </motion.span>
 
         <motion.h1
-          variants={fadeInUp}
           className="mt-2 text-4xl font-bold tracking-tight text-foreground sm:text-5xl md:text-6xl"
+          initial="hidden"
+          animate="visible"
+          variants={{
+            visible: {
+              transition: {
+                staggerChildren: 0.045,
+              },
+            },
+          }}
         >
-          Pavith Rajapaksha
+          {"Pavith Rajapaksha".split("").map((char, index) => (
+            <motion.span
+              key={index}
+              className="inline-block"
+              variants={{
+                hidden: {
+                  opacity: 0,
+                  x: 25,
+                },
+                visible: {
+                  opacity: 1,
+                  x: 0,
+                  transition: {
+                    duration: 0.45,
+                    ease: "easeOut",
+                  },
+                },
+              }}
+            >
+              {char === " " ? "\u00A0" : char}
+            </motion.span>
+          ))}
         </motion.h1>
 
         <motion.h2
@@ -130,8 +186,13 @@ export function Hero() {
           <div className="absolute -inset-4 -z-10 rounded-full border border-border" />
         </div>
 
-        {/* Social Icons */}
-        <div className="mt-8 flex gap-6">
+        {/* Animated Social Icons */}
+        <motion.div
+          className="mt-8 flex items-center justify-center gap-8"
+          variants={socialContainerVariants}
+          initial="hidden"
+          animate="visible"
+        >
           {socialLinks.map((social) => (
             <motion.a
               key={social.name}
@@ -140,13 +201,19 @@ export function Hero() {
               rel={social.name === "Email" ? undefined : "noopener noreferrer"}
               aria-label={social.name}
               title={social.name}
-              whileHover={{ scale: 1.1, color: "var(--primary)" }}
-              className="text-muted-foreground transition-colors"
+              variants={socialIconVariants}
+              whileHover={{
+                scale: 1.2,
+                y: -4,
+                color: "var(--primary)",
+              }}
+              whileTap={{ scale: 0.9 }}
+              className="flex h-10 w-10 items-center justify-center text-muted-foreground transition-colors"
             >
-              <social.icon className="h-6 w-6" />
+              <social.icon className="h-6 w-6 shrink-0" />
             </motion.a>
           ))}
-        </div>
+        </motion.div>
       </motion.div>
     </section>
   );
