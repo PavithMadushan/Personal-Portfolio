@@ -2,7 +2,7 @@ import { Certifications } from "@/components/sections/Certifications";
 import { EducationTimeline } from "@/components/sections/EducationTimeline";
 
 export const metadata = {
-  title: "Education | Fawzi Sayed",
+  title: "Education | Pavith Rajapaksha",
   description: "My academic journey and qualifications.",
 };
 
