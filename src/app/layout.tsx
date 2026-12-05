@@ -5,6 +5,7 @@ import { AppProviders } from "./providers";
 import { Navbar } from "@/components/shared/Navbar";
 import { MovingShapes } from "@/components/ui/moving-shapes";
 import { AnalyticsTracker } from "@/components/shared/AnalyticsTracker";
+import { AskPavithAI } from "@/components/shared/AskPavithAI";
 
 // 1. Define the Font
 const poppins = Poppins({
@@ -29,15 +30,14 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning className={poppins.variable}>
       <body className="min-h-screen bg-background font-sans antialiased">
         <AppProviders>
-  {/* Track anonymous visitor sessions and page views */}
-  <AnalyticsTracker />
+          {/* Track anonymous visitor sessions and page views */}
+          <AnalyticsTracker />
 
-  {/* <MovingShapes /> */}
-  <Navbar />
-  <main className="pt-16">
-    {children}
-  </main>
-</AppProviders>
+          {/* <MovingShapes /> */}
+          <Navbar />
+          <main className="pt-16">{children}</main>
+          <AskPavithAI />
+        </AppProviders>
       </body>
     </html>
   );
