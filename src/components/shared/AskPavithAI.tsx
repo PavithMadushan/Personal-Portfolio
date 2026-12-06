@@ -112,7 +112,9 @@ export function AskPavithAI() {
         whileTap={{ scale: 0.92 }}
         aria-label={isOpen ? "Close AI assistant" : "Open AI assistant"}
         aria-expanded={isOpen}
-        className="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-white shadow-xl transition-colors hover:bg-orange-600"
+        className={`fixed ${
+          isOpen ? "bottom-6" : "bottom-32"
+        } right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-white shadow-xl transition-all duration-300 hover:bg-orange-600`}
       >
         {isOpen ? (
           <X className="h-6 w-6" />
