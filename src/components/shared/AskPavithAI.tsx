@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, FormEvent } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Bot, MessageCircle, Send, Sparkles, X, User } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -22,6 +22,8 @@ export function AskPavithAI() {
   const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+
+  const shouldReduceMotion = useReducedMotion();
 
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
@@ -108,25 +110,95 @@ export function AskPavithAI() {
       <motion.button
         type="button"
         onClick={() => setIsOpen((previous) => !previous)}
-        whileHover={{ scale: 1.08 }}
-        whileTap={{ scale: 0.92 }}
+        whileHover={shouldReduceMotion ? undefined : { scale: 1.08 }}
+        whileTap={shouldReduceMotion ? undefined : { scale: 0.92 }}
+        animate={!isOpen && !shouldReduceMotion ? { y: [0, -6, 0] } : { y: 0 }}
+        transition={
+          !isOpen && !shouldReduceMotion
+            ? {
+                y: {
+                  duration: 2.5,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                },
+              }
+            : { duration: 0.2 }
+        }
         aria-label={isOpen ? "Close AI assistant" : "Open AI assistant"}
         aria-expanded={isOpen}
         className={`fixed ${
           isOpen ? "bottom-6" : "bottom-32"
         } right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-white shadow-xl transition-all duration-300 hover:bg-orange-600`}
       >
-        {isOpen ? (
-          <X className="h-6 w-6" />
-        ) : (
-          <MessageCircle className="h-6 w-6" />
+        {/* Pulsating Orange Glow */}
+        {!isOpen && !shouldReduceMotion && (
+          <motion.span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 rounded-full bg-primary"
+            animate={{
+              scale: [1, 1.45, 1],
+              opacity: [0.4, 0, 0.4],
+            }}
+            transition={{
+              duration: 2.5,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+          />
         )}
 
+        {/* Chat Icon */}
+        <span className="relative z-10 flex items-center justify-center">
+          {isOpen ? (
+            <X className="h-6 w-6" />
+          ) : (
+            <MessageCircle className="h-6 w-6" />
+          )}
+        </span>
+
+        {/* AI Typing Dots */}
         {!isOpen && (
-          <span className="absolute -right-1 -top-1 flex h-4 w-4">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75" />
-            <span className="relative inline-flex h-4 w-4 rounded-full border-2 border-background bg-green-500" />
-          </span>
+          <motion.span
+            aria-hidden="true"
+            className="absolute -top-5 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1 rounded-full bg-white px-2.5 py-1.5 shadow-md dark:bg-gray-100"
+            initial={false}
+            animate={
+              shouldReduceMotion
+                ? { opacity: 1 }
+                : { y: [0, -3, 0], opacity: [0.85, 1, 0.85] }
+            }
+            transition={
+              shouldReduceMotion
+                ? { duration: 0 }
+                : {
+                    duration: 1.5,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                  }
+            }
+          >
+            {[0, 1, 2].map((dot) => (
+              <motion.span
+                key={dot}
+                className="h-1.5 w-1.5 rounded-full bg-primary"
+                animate={
+                  shouldReduceMotion
+                    ? { opacity: 1 }
+                    : { y: [0, -3, 0], opacity: [0.4, 1, 0.4] }
+                }
+                transition={
+                  shouldReduceMotion
+                    ? { duration: 0 }
+                    : {
+                        duration: 0.7,
+                        repeat: Infinity,
+                        ease: "easeInOut",
+                        delay: dot * 0.18,
+                      }
+                }
+              />
+            ))}
+          </motion.span>
         )}
       </motion.button>
 
